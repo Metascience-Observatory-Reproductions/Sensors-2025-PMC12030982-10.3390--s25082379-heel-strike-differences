@@ -70,6 +70,18 @@ First and last four of the 19 reproduced points (all 19 are in `compare.csv`, th
 <tr><td>T6</td><td>5</td><td>279.6157</td><td>279.6163</td><td>-5.46e-04</td><td>0.034862</td><td>0.034863</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published dot that the generator reproduces. Black `+`: the generated value, at the dot's own x position. Grey ring: a plotted dot that is not reproduced (`python make_overlays.py`). Top panel: the figure as published; bottom panel: the same crop with the markers.
+
+![Figure 7b: 19 of 90 points reproduced](overlays/figure_7_overlay.png)
+
+Figure 7 of Marinou et al. 2025 (CC BY 4.0), with markers added.
+
+![Figure 7b, close-up: 19 of 90 points reproduced](overlays/figure_7_zoom_participant3.png)
+
+Figure 7 of Marinou et al. 2025 (CC BY 4.0), with markers added (close-up of the reproduced region).
+
 ## Supporting observations
 
 `python checks.py` prints every number below.
@@ -163,7 +175,8 @@ cover the rest of the reproduction.
 | `replay.m`, `zig_randn_from_state.m`, `mt19937_seed5489_state.txt` | the same in MATLAB / GNU Octave |
 | `checks.py` | the supporting observations |
 | `compare.csv` | published, generated and difference for the 19 values |
-| `requirements.txt` | `numpy` |
+| `make_overlays.py`, `overlays/` | draws the markers on Figure 7b of the article PDF (needs PyMuPDF and matplotlib, PDF in `sources/`) and writes the pictures shown under "Figure overlays" |
+| `requirements.txt` | `numpy`, `pymupdf`, `matplotlib` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, and the `compare.csv` they write |
 
 ## Run
@@ -172,6 +185,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py
 ```
